@@ -1,0 +1,123 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Event {
+  id          String   @id @default(cuid())
+  title       String
+  date        String
+  category    EventCategory
+  image       String
+  description String   @db.Text
+  highlights  String[]
+  photos      String[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("events")
+}
+
+enum EventCategory {
+  Academic
+  Sports
+  Cultural
+  Social
+  Other
+}
+
+model Notice {
+  id          String         @id @default(cuid())
+  title       String
+  date        String
+  category    NoticeCategory
+  description String         @db.Text
+  priority    NoticePriority @default(normal)
+  attachment  String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@map("notices")
+}
+
+enum NoticeCategory {
+  General
+  Academic
+  Exam
+  Event
+  Holiday
+  Fee
+  Important
+}
+
+enum NoticePriority {
+  normal
+  important
+  urgent
+}
+
+model GalleryImage {
+  id        String          @id @default(cuid())
+  imageUrl  String
+  caption   String
+  category  GalleryCategory
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  @@map("gallery_images")
+}
+
+enum GalleryCategory {
+  Campus
+  Events
+  Sports
+  Cultural
+  Academic
+  Other
+}
+
+model ApplicationForm {
+  id          String            @id @default(cuid())
+  studentName String
+  parentName  String
+  email       String
+  phone       String
+  grade       String
+  dob         String
+  address     String            @db.Text
+  status      ApplicationStatus @default(pending)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@map("application_forms")
+}
+
+enum ApplicationStatus {
+  pending
+  reviewed
+  accepted
+  rejected
+}
+
+model ContactForm {
+  id        String        @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String        @db.Text
+  status    ContactStatus @default(unread)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@map("contact_forms")
+}
+
+enum ContactStatus {
+  unread
+  read
+  replied
+}
